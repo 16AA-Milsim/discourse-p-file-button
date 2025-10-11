@@ -35,12 +35,29 @@ module ::DiscoursePFileButton
       stored_topic = load_stored_topic(user, lookup)
 
       limit = SiteSetting.p_file_button_max_results
-      topics =
+
+      exact_topics =
         lookup
-          .matches
+          .exact_matches
           .includes(category: { parent_category: :parent_category })
           .limit(limit + 1)
           .to_a
+
+      suggested = false
+
+      topics = exact_topics
+
+      if topics.blank?
+        topics =
+          lookup
+            .suggested_matches
+            .includes(category: { parent_category: :parent_category })
+            .limit(limit + 1)
+            .to_a
+
+        suggested = topics.present?
+      end
+
       truncated = topics.length > limit
       topics = topics.first(limit)
 
@@ -50,6 +67,7 @@ module ::DiscoursePFileButton
         truncated: truncated,
         limit: limit,
         stored_topic: stored_topic && TopicPresenter.serialize(stored_topic),
+        suggested: suggested,
       )
     end
 

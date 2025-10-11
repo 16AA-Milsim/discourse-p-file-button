@@ -37,6 +37,7 @@ RSpec.describe "DiscoursePFileButton::LookupController", type: :request do
     expect(body["target"]).to eq("TargetUser")
     expect(body["matches"].map { |m| m["id"] }).to contain_exactly(match_one.id, match_two.id)
     expect(body["truncated"]).to eq(false)
+    expect(body["suggested"]).to eq(false)
     expect(matches_by_id[match_one.id]["category_path"]).to eq(root_category.name)
     expect(matches_by_id[match_two.id]["category_path"]).to eq(
       "#{root_category.name} / #{subcategory.name}",
@@ -105,6 +106,26 @@ RSpec.describe "DiscoursePFileButton::LookupController", type: :request do
     expect(response.parsed_body["matches"].map { |m| m["id"] }).to contain_exactly(
       matching_topic.id,
     )
+    expect(response.parsed_body["suggested"]).to eq(false)
+  end
+
+  it "suggests similar topics when no exact matches exist" do
+    SiteSetting.p_file_button_name_source = "full_name"
+    user.update!(name: "Frederiksen")
+
+    match_one = Fabricate(:topic, category: root_category, title: "Frederiksen_2")
+    match_two = Fabricate(:topic, category: root_category, title: "Frederiksen, Daniel")
+    match_three = Fabricate(:topic, category: root_category, title: "Frederiks")
+
+    perform_lookup
+
+    expect(response.status).to eq(200)
+
+    body = response.parsed_body
+    ids = body["matches"].map { |m| m["id"] }
+
+    expect(body["suggested"]).to eq(true)
+    expect(ids).to include(match_one.id, match_two.id, match_three.id)
   end
 
   it "returns the stored topic when one is assigned" do

@@ -114,13 +114,14 @@ export default class PFileButton extends Component {
       const matches = response?.matches || [];
       const target = response?.target;
       const storedTopic = response?.stored_topic;
+      const suggested = response?.suggested;
 
       if (!this.isManageButton && storedTopic) {
         this.navigateTo(storedTopic);
         return;
       }
 
-      if (!this.isManageButton && matches.length === 1) {
+      if (!this.isManageButton && !suggested && matches.length === 1) {
         await this.assignTopic({
           topicReference: matches[0].id,
           navigate: true,
@@ -149,6 +150,7 @@ export default class PFileButton extends Component {
           onSelect: this.navigateTo,
           manageMode: this.isManageButton,
           userName: this.args.user?.username,
+          suggested,
         },
       });
     } catch (error) {
