@@ -2,7 +2,8 @@ en:
   js:
     discourse_p_file_button:
       button_label: "P-File"
-      menu_prompt: "Multiple matches found for %{name}. Select the correct topic."
+      menu_prompt: "Select or manually enter a P-File topic for %{name}."
+      manage_menu_prompt: "Select or manually enter a P-File topic for %{name}."
       menu_placeholder: "Select a topic"
       no_match: "No P-File topic was found for %{name}."
       truncated_notice: "Only the first %{count} matches are shown."
@@ -14,5 +15,5 @@ en:
       clear_assignment: "Unlink"
       manual_prompt: "Manually link a topic by URL or ID"
       manual_placeholder: "https://discourse.example.com/t/topic-title/1234"
-      manual_submit: "Link and open"
+      manual_submit: "Link topic"
       manual_missing: "Enter a topic URL or numeric ID to link."

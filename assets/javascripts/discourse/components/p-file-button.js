@@ -201,6 +201,12 @@ export default class PFileButton extends Component {
     const controlsList = element.closest(".controls ul");
 
     if (profileLi && controlsList) {
+      controlsList.querySelectorAll(".p-file-profile-control").forEach((li) => {
+        if (li !== profileLi) {
+          li.remove();
+        }
+      });
+
       const adminButton = controlsList.querySelector("a.user-admin");
 
       if (adminButton) {

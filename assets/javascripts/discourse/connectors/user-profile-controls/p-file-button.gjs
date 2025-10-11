@@ -10,20 +10,13 @@ export default class UserProfileControlsPFileButton extends Component {
     return currentUser?.staff;
   }
 
-  get shouldShow() {
-    const routeName = this.router.currentRouteName || "";
-    return this.currentUser?.staff && routeName.startsWith("user.summary");
-  }
-
   get user() {
     return this.args.model;
   }
 
   <template>
-    {{#if this.shouldShow}}
-      <li class="p-file-profile-control">
-        <PFileButton @user={{this.user}} />
-      </li>
-    {{/if}}
+    <li class="p-file-profile-control">
+      <PFileButton @user={{this.user}} />
+    </li>
   </template>
 }

@@ -42,6 +42,12 @@ export default class PFileTopicPickerModal extends Component {
     return !!this.args.model.manageMode;
   }
 
+  get promptKey() {
+    return this.manageMode
+      ? "discourse_p_file_button.manage_menu_prompt"
+      : "discourse_p_file_button.menu_prompt";
+  }
+
   get storedTopicLabel() {
     if (!this.storedTopic) {
       return;
@@ -158,7 +164,7 @@ export default class PFileTopicPickerModal extends Component {
     >
       <:body>
         <p class="p-file-topic-picker-modal__prompt">
-          {{i18n "discourse_p_file_button.menu_prompt" name=this.targetName}}
+          {{i18n this.promptKey name=this.targetName}}
         </p>
 
         {{#if this.hasStoredTopic}}
