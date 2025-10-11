@@ -67,8 +67,8 @@ module ::DiscoursePFileButton
 
       patterns = ["#{base}%", "% #{base}%"]
 
-      if base.length >= 6
-        shortened = base[0, base.length - 3]
+      if base.length >= 5
+        shortened = base[0, base.length - 2]
         patterns << "#{shortened}%"
       end
 
