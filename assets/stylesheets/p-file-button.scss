@@ -1,0 +1,103 @@
+.user-controls .p-file-button {
+  margin-inline-start: 0.4rem;
+}
+
+.user-main .controls .p-file-profile-control {
+  display: flex;
+}
+
+.user-main .controls .p-file-profile-control .p-file-button {
+  width: 100%;
+  margin-inline-start: 0;
+}
+
+.p-file-topic-picker-modal {
+  &__option {
+    width: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__option-title {
+    font-weight: 600;
+  }
+
+  &__option-path {
+    color: inherit;
+    font-size: var(--font-down-1);
+    opacity: 0.8;
+  }
+
+  &__stored {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border: 1px solid var(--primary-low-mid);
+    border-radius: var(--d-border-radius);
+  }
+
+  &__stored-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__stored-label {
+    font-size: var(--font-down-1);
+    color: var(--primary-medium);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__stored-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  &__prompt,
+  &__truncated {
+    margin: 0;
+  }
+
+  &__truncated {
+    color: var(--primary-medium);
+  }
+
+  &__no-results {
+    color: var(--primary-medium);
+    font-style: italic;
+  }
+
+  &__manual {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+    }
+
+    .btn {
+      align-self: flex-start;
+    }
+  }
+}

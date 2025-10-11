@@ -1,0 +1,23 @@
+plugins:
+  p_file_button_enabled:
+    default: true
+    client: true
+  p_file_button_root_category_id:
+    default: ""
+    type: category
+  p_file_button_name_source:
+    default: username
+    type: enum
+    choices:
+      - username
+      - full_name
+      - user_field
+  p_file_button_user_field_id:
+    default: 0
+    type: integer
+    min: 0
+  p_file_button_max_results:
+    default: 10
+    type: integer
+    min: 1
+    max: 50

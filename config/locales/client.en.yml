@@ -1,0 +1,18 @@
+en:
+  js:
+    discourse_p_file_button:
+      button_label: "P-File"
+      menu_prompt: "Multiple matches found for %{name}. Select the correct topic."
+      menu_placeholder: "Select a topic"
+      no_match: "No P-File topic was found for %{name}."
+      truncated_notice: "Only the first %{count} matches are shown."
+      settings_required: "Configure the P-File plugin settings before using this action."
+      manage_button_label: "Manage P-File"
+      manage_modal_title: "Manage P-File"
+      current_assignment: "Current P-File topic"
+      open_assigned: "Open Topic"
+      clear_assignment: "Unlink"
+      manual_prompt: "Manually link a topic by URL or ID"
+      manual_placeholder: "https://discourse.example.com/t/topic-title/1234"
+      manual_submit: "Link and open"
+      manual_missing: "Enter a topic URL or numeric ID to link."

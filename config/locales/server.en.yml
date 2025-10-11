@@ -1,0 +1,12 @@
+en:
+  site_settings:
+    p_file_button_enabled: "Enable the P-File button integration"
+    p_file_button_root_category_id: "Root category for P-File topics"
+    p_file_button_name_source: "Source field for P-File topic lookup"
+    p_file_button_user_field_id: "User field ID used when the source is a custom field"
+    p_file_button_max_results: "Maximum number of P-File topics to return before truncating"
+  discourse_p_file_button:
+    errors:
+      target_blank: "The configured P-File name for this user is blank."
+      category_missing: "Configure a root category for the P-File lookup before using the button."
+      topic_invalid: "The selected topic is invalid or outside the configured P-File category."
