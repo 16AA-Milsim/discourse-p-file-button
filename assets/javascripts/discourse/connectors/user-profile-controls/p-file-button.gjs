@@ -7,7 +7,7 @@ export default class UserProfileControlsPFileButton extends Component {
   @service router;
 
   static shouldRender(_args, { currentUser }) {
-    return currentUser?.staff;
+    return currentUser?.admin;
   }
 
   get user() {
